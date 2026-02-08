@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ff4d6d,#ff8fab);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+}
+
+.container{
+  width:92%;
+  max-width:420px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  border-radius:22px;
+  padding:26px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.25);
+  z-index:2;
+}
+
+h1{font-size:1.8rem;}
+h2{font-size:1.3rem;}
+
+button{
+  padding:12px 26px;
+  font-size:1rem;
+  border-radius:30px;
+  border:none;
+  margin:10px;
+  cursor:pointer;
+}
+
+#yesBtn{
+  background:#ff4d6d;
+  color:white;
+}
+
+#noBtn{
+  background:white;
+  color:#ff4d6d;
+  position:relative;
+}
+
+img{
+  width:100%;
+  max-width:280px;
+  border-radius:18px;
+  margin:18px 0;
+}
+
+.message{
+  white-space:pre-line;
+  font-size:0.95rem;
+  line-height:1.6;
+}
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-110vh) scale(1.5);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music stays OUTSIDE -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3a1b8b7c35.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="content">
+  <h1>Dear Karthik 💖</h1>
+  <h2>Will you be my Valentine?</h2>
+
+  <button id="yesBtn" onclick="sure()">Yes 💘</button>
+  <button id="noBtn" onmouseover="moveNo()">No 🙈</button>
+</div>
+
+<script>
+function moveNo(){
+  const btn=document.getElementById("noBtn");
+  btn.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+}
+
+function sure(){
+  document.getElementById("content").innerHTML=`
+    <h2>Are you sure, Karthik? 💭</h2>
+    <img src="https://i.postimg.cc/rmbhqxQf/IMG-20251220-233612-2.jpg">
+    <button id="yesBtn" onclick="finalYes()">Yes, absolutely 💖</button>
+  `;
+}
+
+function finalYes(){
+  document.getElementById("bgMusic").play();
+
+  document.getElementById("content").innerHTML=`
+    <h1>Yayyyyyyy!!!! 🎉💘</h1>
+    <h2>I knew you would say "yes"</h2>
+
+    <div class="message">
+No regrets, not even the nights we spent  
+Finding out what patience meant  
+Holding up a mirror to myself  
+Learning to reflect  
+
+Because, love like this doesn't come around all the time  
+Letting you get away would be a crime  
+'Cause half of your heart makes a hole out of this heart of mine  
+
+All I do is think about you  
+All I do is think about you 💞
+    </div>
+
+    <button id="yesBtn" onclick="love()">One last thing 💌</button>
+  `;
+}
+
+function love(){
+  document.getElementById("content").innerHTML=`
+    <h1>I ❤️ YOU</h1>
+    <h2>Karthik</h2>
+    <p style="font-size:1.1rem;">Forever & always 💖</p>
+  `;
+}
+
+/* hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},350);
+</script>
+
+</body>
+</html>
+ss
